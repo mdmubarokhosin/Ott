@@ -1,0 +1,27 @@
+# Laravel standard ignores
+/node_modules
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pipes
+/vendor/phpunit
+
+# Environment & secrets — কখনো .env রিপোজিটরিতে কমিট করবেন না!
+.env
+.env.backup
+.env.production
+
+# Bulk tools generated data (deploy-time data, not source)
+/public/bulk/generated_files/*.json
+
+# System/editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.idea
+.vscode
+
+# Logs & caches
+npm-debug.log
+yarn-error.log
+.phpunit.result.cache

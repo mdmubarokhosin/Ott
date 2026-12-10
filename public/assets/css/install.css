@@ -1,0 +1,533 @@
+/*
+ * midnightPlay - Web Installer stylesheet
+ * Night-mode only design (dark theme is always on)
+ * Uses Bootstrap Icons (self-hosted at ../bootstrap-icons/)
+ */
+
+:root {
+    --inst-bg: #0c0d10;
+    --inst-card: #16171b;
+    --inst-border: #26272d;
+    --inst-text: #f4f4f5;
+    --inst-muted: #9ca0ab;
+    --inst-primary: 139, 92, 246; /* fallback; overridden by settings color below */
+    --inst-ok: #4ade80;
+    --inst-ok-bg: rgba(74, 222, 128, .08);
+    --inst-ok-border: rgba(74, 222, 128, .25);
+    --inst-fail: #f87171;
+    --inst-fail-bg: rgba(248, 113, 113, .08);
+    --inst-fail-border: rgba(248, 113, 113, .25);
+    --inst-shadow: 0 10px 40px -12px rgba(0, 0, 0, .5);
+}
+
+/* ---------- Page shell ---------- */
+
+.inst-shell {
+    min-height: 100vh;
+    background:
+        radial-gradient(60rem 24rem at 50% -12rem, rgb(var(--inst-primary) / .10), transparent 60%),
+        var(--inst-bg);
+    color: var(--inst-text);
+    display: flex;
+    flex-direction: column;
+    transition: background-color .3s ease, color .3s ease;
+}
+
+.inst-page {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 2rem 1rem 2.5rem;
+    flex: 1 0 auto;
+}
+
+.inst-page.is-narrow {
+    max-width: 600px;
+}
+
+/* ---------- Brand ---------- */
+
+.inst-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.inst-brand a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--inst-text);
+}
+
+/* ---------- Stepper ---------- */
+
+.inst-stepper {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--inst-card);
+    border: 1px solid var(--inst-border);
+    border-radius: 1rem;
+    box-shadow: var(--inst-shadow);
+}
+
+.inst-step {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.inst-step + .inst-step::before {
+    content: "";
+    flex: 1;
+    height: 2px;
+    margin: 0 .75rem;
+    background: var(--inst-border);
+    border-radius: 2px;
+}
+
+.inst-step.is-done + .inst-step::before {
+    background: rgb(var(--inst-primary) / .45);
+}
+
+.inst-step-dot {
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    font-size: 1.05rem;
+    color: var(--inst-muted);
+    background: var(--inst-bg);
+    border: 1px solid var(--inst-border);
+}
+
+.inst-step.is-active .inst-step-dot {
+    color: #fff;
+    background: rgb(var(--inst-primary));
+    border-color: rgb(var(--inst-primary));
+    box-shadow: 0 0 0 4px rgb(var(--inst-primary) / .18);
+}
+
+.inst-step.is-done .inst-step-dot {
+    color: #fff;
+    background: var(--inst-ok);
+    border-color: var(--inst-ok);
+}
+
+.inst-step-label {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--inst-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.inst-step.is-active .inst-step-label {
+    color: var(--inst-text);
+}
+
+.inst-step.is-done .inst-step-label {
+    color: var(--inst-ok);
+}
+
+@media (max-width: 480px) {
+    .inst-step-label {
+        display: none;
+    }
+    .inst-stepper {
+        padding: 1rem;
+    }
+}
+
+/* ---------- Headings ---------- */
+
+.inst-head {
+    margin-bottom: 1.25rem;
+}
+
+.inst-head h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--inst-text);
+    margin: 0 0 .35rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.inst-head h3 .bi {
+    color: rgb(var(--inst-primary));
+}
+
+.inst-head p {
+    font-size: .875rem;
+    color: var(--inst-muted);
+    margin: 0;
+}
+
+/* ---------- Cards ---------- */
+
+.inst-card {
+    background: var(--inst-card);
+    border: 1px solid var(--inst-border);
+    border-radius: 1.25rem;
+    box-shadow: var(--inst-shadow);
+    padding: 2rem;
+    transition: background-color .3s ease, border-color .3s ease;
+}
+
+@media (max-width: 480px) {
+    .inst-card {
+        padding: 1.25rem;
+    }
+}
+
+/* ---------- Requirement tiles ---------- */
+
+.inst-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .9rem;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 640px) {
+    .inst-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 400px) {
+    .inst-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.inst-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    padding: 1.1rem .75rem;
+    border-radius: .9rem;
+    border: 1px solid var(--inst-border);
+    background: var(--inst-bg);
+    text-align: center;
+    transition: transform .15s ease;
+}
+
+.inst-tile:hover {
+    transform: translateY(-2px);
+}
+
+.inst-tile .bi {
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.inst-tile span {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--inst-text);
+    word-break: break-word;
+}
+
+.inst-tile.is-ok {
+    background: var(--inst-ok-bg);
+    border-color: var(--inst-ok-border);
+}
+
+.inst-tile.is-ok .bi {
+    color: var(--inst-ok);
+}
+
+.inst-tile.is-fail {
+    background: var(--inst-fail-bg);
+    border-color: var(--inst-fail-border);
+}
+
+.inst-tile.is-fail .bi {
+    color: var(--inst-fail);
+}
+
+/* ---------- Alerts ---------- */
+
+.inst-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .9rem 1rem;
+    border-radius: .8rem;
+    background: var(--inst-fail-bg);
+    border: 1px solid var(--inst-fail-border);
+    color: var(--inst-fail);
+    font-size: .875rem;
+    margin-bottom: 1.5rem;
+}
+
+.inst-alert .bi {
+    flex: 0 0 auto;
+    margin-top: .1rem;
+}
+
+/* ---------- Form ---------- */
+
+.inst-field {
+    margin-bottom: 1.35rem;
+}
+
+.inst-label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--inst-text);
+    margin-bottom: .5rem;
+}
+
+.inst-label .bi {
+    color: rgb(var(--inst-primary));
+    font-size: 1rem;
+}
+
+.inst-input-group {
+    position: relative;
+}
+
+.inst-input-group .bi {
+    position: absolute;
+    top: 50%;
+    left: .9rem;
+    transform: translateY(-50%);
+    color: var(--inst-muted);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+input.inst-input {
+    display: block;
+    width: 100%;
+    padding: .8rem 1rem .8rem 2.6rem;
+    font-size: .9rem;
+    color: var(--inst-text);
+    background-color: var(--inst-card);
+    border: 1px solid var(--inst-border);
+    border-radius: .7rem;
+    outline: none;
+    box-shadow: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+input.inst-input::placeholder {
+    color: var(--inst-muted);
+    opacity: .75;
+}
+
+input.inst-input:focus {
+    border-color: rgb(var(--inst-primary));
+    box-shadow: 0 0 0 3px rgb(var(--inst-primary) / .18);
+}
+
+.inst-hint {
+    font-size: .75rem;
+    color: var(--inst-muted);
+    margin-top: .5rem;
+}
+
+.inst-error {
+    display: block;
+    font-size: .8rem;
+    color: var(--inst-fail);
+    margin-top: .45rem;
+}
+
+/* ---------- Buttons ---------- */
+
+button.inst-btn,
+a.inst-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: .95rem;
+    font-weight: 600;
+    color: #fff;
+    background-color: rgb(var(--inst-primary));
+    background-image: none;
+    border: 1px solid rgb(var(--inst-primary));
+    border-radius: .8rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: filter .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+
+button.inst-btn:hover,
+a.inst-btn:hover {
+    filter: brightness(.94);
+    transform: translateY(-1px);
+    color: #fff;
+}
+
+.inst-btn .bi {
+    transition: transform .15s ease;
+}
+
+.inst-btn:hover .bi {
+    transform: translateX(3px);
+}
+
+button.inst-btn.is-disabled,
+button.inst-btn[disabled],
+a.inst-btn.is-disabled,
+a.inst-btn[disabled] {
+    opacity: .55;
+    cursor: not-allowed;
+    filter: grayscale(.3);
+    transform: none;
+}
+
+button.inst-btn.is-ghost,
+a.inst-btn.is-ghost {
+    background-color: transparent;
+    color: var(--inst-text);
+    border-color: var(--inst-border);
+}
+
+button.inst-btn.is-ghost:hover,
+a.inst-btn.is-ghost:hover {
+    background-color: var(--inst-bg);
+    color: var(--inst-text);
+}
+
+/* ---------- Complete page ---------- */
+
+.inst-hero {
+    text-align: center;
+    padding: .5rem 0 0;
+}
+
+.inst-hero-icon {
+    width: 5rem;
+    height: 5rem;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--inst-ok-bg);
+    border: 1px solid var(--inst-ok-border);
+    color: var(--inst-ok);
+    font-size: 2.4rem;
+}
+
+.inst-hero h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--inst-text);
+    margin: 0 0 .4rem;
+}
+
+.inst-hero p {
+    font-size: .9rem;
+    color: var(--inst-muted);
+    margin: 0;
+}
+
+.inst-credentials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem;
+    margin: 1.75rem 0;
+}
+
+@media (max-width: 480px) {
+    .inst-credentials {
+        grid-template-columns: 1fr;
+    }
+}
+
+.inst-credential {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: 1rem 1.1rem;
+    background: var(--inst-bg);
+    border: 1px solid var(--inst-border);
+    border-radius: .9rem;
+}
+
+.inst-credential .bi {
+    flex: 0 0 auto;
+    width: 2.6rem;
+    height: 2.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: .7rem;
+    font-size: 1.1rem;
+    color: rgb(var(--inst-primary));
+    background: rgb(var(--inst-primary) / .1);
+}
+
+.inst-credential .inst-credential-label {
+    display: block;
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--inst-muted);
+}
+
+.inst-credential .inst-credential-value {
+    display: block;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--inst-text);
+    word-break: break-all;
+}
+
+/* ---------- Footer ---------- */
+
+.inst-foot {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: 1.25rem;
+    font-size: .78rem;
+    color: var(--inst-muted);
+}
+
+.inst-foot .bi {
+    color: rgb(var(--inst-primary));
+}
+
+/* Accessibility helper (independent from Tailwind build) */
+
+.inst-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}

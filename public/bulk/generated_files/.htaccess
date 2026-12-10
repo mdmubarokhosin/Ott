@@ -1,0 +1,18 @@
+# ==================================================================
+# generated_files/ security guard
+# ------------------------------------------------------------------
+# এই ফোল্ডারে শুধু JSON/TXT ডাটা ফাইল থাকবে। কোনো PHP ফাইল এখানে
+# এক্সিকিউট হতে পারবে না এবং ডিরেক্টরি লিস্টিং বন্ধ থাকবে।
+# ==================================================================
+
+Options -Indexes
+
+<FilesMatch "\.(?i:php|phtml|php3|php4|php5|php7|php8|phar|pht|cgi|pl|py|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

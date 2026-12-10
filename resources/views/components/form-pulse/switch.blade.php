@@ -1,0 +1,3 @@
+{{-- Pulse-UI Switch (h-5 w-9 rounded-full, w-4 h-4 thumb) --}}
+<input {!! $attributes->merge(['class' => 'pswitch relative shrink-0 w-9 h-5 bg-white/15 checked:bg-none checked:bg-[#4e80ee] border border-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 appearance-none outline-none focus-visible:ring-[3px] focus-visible:ring-[rgba(78,128,238,0.5)]
+  before:inline-block before:w-4 before:h-4 before:bg-[#cbd5e1] checked:before:bg-white before:translate-x-0 checked:before:translate-x-[1.125rem] before:shadow before:rounded-full before:transform before:ring-0 before:transition before:ease-in-out before:duration-200']) !!}>
